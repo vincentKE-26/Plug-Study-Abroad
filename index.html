@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Abroad Plug @ Vincent.Ke</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; margin: 0; padding: 0; }
+    header { background: #0a3d62; color: white; padding: 20px; text-align: center; }
+    section { padding: 20px; }
+    h2 { color: #0a3d62; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .countries span {
+      display: inline-block;
+      background: #f1f1f1;
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    form button {
+      padding: 10px;
+      background: #0a3d62;
+      color: white;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Study Abroad Plug @ Vincent.Ke</h1>
+  <p>Your Gateway to Global Education</p>
+  <a class="btn" href="#apply">Apply Now</a>
+</header>
+
+<section>
+  <h2>Study Destinations</h2>
+  <div class="countries">
+    <span>Australia</span>
+    <span>UK</span>
+    <span>Canada</span>
+    <span>USA</span>
+    <span>Germany</span>
+    <span>Finland</span>
+    <span>Sweden</span>
+    <span>Malaysia</span>
+    <span>Belgium</span>
+    <span>Cyprus</span>
+    <span>Italy</span>
+    <span>Spain</span>
+    <span>New Zealand</span>
+    <span>Ireland</span>
+    <span>Scotland</span>
+    <span>Malta</span>
+    <span>Others available upon request</span>
+  </div>
+</section>
+
+<section>
+  <h2>Why Choose Us</h2>
+  <ul>
+    <li>Fast application processing</li>
+    <li>Guidance on visas and admission</li>
+    <li>IELTS support available</li>
+    <li>Direct WhatsApp support</li>
+  </ul>
+</section>
+
+<section id="apply">
+  <h2>Apply Now</h2>
+
+  <form id="applicationForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="phone" placeholder="Phone (WhatsApp)" required>
+    <input type="email" id="email" placeholder="Email" required>
+
+    <select id="country">
+      <option>Preferred Country</option>
+      <option>Australia</option>
+      <option>UK</option>
+      <option>Canada</option>
+      <option>USA</option>
+      <option>Germany</option>
+    </select>
+
+    <select id="funding">
+      <option>How will you fund your studies?</option>
+      <option value="low">Fully funded scholarship only</option>
+      <option value="medium">Partial funding</option>
+      <option value="high">Self-funded</option>
+    </select>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <a class="btn" href="https://wa.me/254720985746" target="_blank">
+    Chat on WhatsApp
+  </a>
+
+</section>
+
+<script>
+document.getElementById("applicationForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let funding = document.getElementById("funding").value;
+
+  if(funding === "low"){
+    alert("We currently have limited fully funded opportunities. We will notify you when available.");
+  } else {
+    alert("Application received! We will contact you shortly via WhatsApp.");
+  }
+});
+</script>
+
+</body>
+</html>

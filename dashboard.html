@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Study Abroad Plug</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 10px; border: 1px solid #ddd; }
+    th { background: #f4f4f4; }
+    button { padding: 5px 10px; margin: 2px; cursor: pointer; }
+    .high { background: #d4edda; }
+    .medium { background: #fff3cd; }
+    .low { background: #f8d7da; }
+  </style>
+</head>
+<body>
+
+<h1>Study Abroad Plug Dashboard</h1>
+
+<select id="filter">
+  <option value="ALL">All</option>
+  <option value="HIGH">High Priority</option>
+  <option value="MEDIUM">Medium Priority</option>
+  <option value="LOW">Low Priority</option>
+</select>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Country</th>
+      <th>Funding</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Actions</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const tableBody = document.getElementById("tableBody");
+const filter = document.getElementById("filter");
+
+async function loadData() {
+  tableBody.innerHTML = "";
+  const querySnapshot = await getDocs(collection(db, "students"));
+
+  querySnapshot.forEach((docSnap) => {
+    const data = docSnap.data();
+    const id = docSnap.id;
+
+    if (filter.value !== "ALL" && data.priority !== filter.value) return;
+
+    let rowClass = "";
+    if (data.priority === "HIGH") rowClass = "high";
+    if (data.priority === "MEDIUM") rowClass = "medium";
+    if (data.priority === "LOW") rowClass = "low";
+
+    const phoneClean = data.phone.replace("+", "");
+    const whatsappLink = `https://wa.me/${phoneClean}?text=Hi%20${data.name},%20I%20received%20your%20application%20from%20Study%20Abroad%20Plug`;
+
+    const row = `
+      <tr class="${rowClass}">
+        <td>${data.name}</td>
+        <td>${data.phone}</td>
+        <td>${data.country || ""}</td>
+        <td>${data.funding}</td>
+        <td>${data.priority}</td>
+        <td>${data.status}</td>
+
+        <td>
+          <a href="${whatsappLink}" target="_blank">
+            <button>WhatsApp</button>
+          </a>
+          <button onclick="updateStatus('${id}', 'CONTACTED')">Contacted</button>
+          <button onclick="updateStatus('${id}', 'CLOSED')">Closed</button>
+        </td>
+
+        <td>
+          <input type="text" value="${data.notes || ''}" 
+            onchange="saveNote('${id}', this.value)" />
+        </td>
+      </tr>
+    `;
+
+    tableBody.innerHTML += row;
+  });
+}
+
+window.updateStatus = async (id, status) => {
+  const ref = doc(db, "students", id);
+  await updateDoc(ref, { status });
+  loadData();
+};
+
+window.saveNote = async (id, note) => {
+  const ref = doc(db, "students", id);
+  await updateDoc(ref, { notes: note });
+};
+
+filter.addEventListener("change", loadData);
+
+loadData();
+</script>
+
+</body>
+</html>
